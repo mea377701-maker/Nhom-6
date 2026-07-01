@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nha Khoa Quốc Tế SmileUp</title>
+    <style>
+        /* CSS RESET & GENERAL STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9fbfd;
+        }
+        a {
+            text-transform: none;
+            text-decoration: none;
+            color: inherit;
+        }
+        li {
+            list-style: none;
+        }
+        .container {
+            width: 85%;
+            margin: 0 auto;
+            max-width: 1200px;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: #ffffff;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+        /* HERO SECTION (BACKGROUND) */
+        #trang-chu {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 123, 255, 0.6), rgba(0, 0, 0, 0.5)), 
+                        url('https://unsplash.com') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            padding-top: 80px;
+        }
+        .hero-content {
+            max-width: 600px;
+        }
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .btn {
+            display: inline-block;
+            background-color: #007bff;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* SECTION GENERAL STYLES */
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+            color: #0056b3;
+        }
+
+        /* SAN PHAM & DICH VU */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            margin: 15px 0;
+            color: #333;
+        }
+
+        /* TU VAN & HO TRO (FORM) */
+        #tu-van {
+            background-color: #f0f7ff;
+        }
+        .consult-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 5px;
+        }
+        .info-box h3 {
+            margin-bottom: 15px;
+            color: #0056b3;
+        }
+        .info-box ul li {
+            margin-bottom: 10px;
+        }
+        form {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        /* 5 WEB PHU (SUB-PAGES OVERVIEW) */
+        #cac-chuyen-khoa {
+            background: #ffffff;
+        }
+        .sub-pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .sub-page-card {
+            background: #eef5fc;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 5px solid #007bff;
+        }
+        .sub-page-card h4 {
+            color: #0056b3;
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER (LIEN HE & THOI GIAN LAM) */
+        footer {
+            background-color: #111;
+            color: #ccc;
+            padding: 60px 0 20px 0;
+            font-size: 14px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-box h3 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        .footer-box p {
+            margin-bottom: 10px;
+        }
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">🦷 SmileUp</div>
+            <nav class="nav-links">
+                <a href="#trang-chu">Trang Chủ</a>
+                <a href="#san-pham">Sản Phẩm & Dịch Vụ</a>
+                <a href="#cac-chuyen-khoa">5 Chuyên Khoa Phụ</a>
+                <a href="#tu-van">Tư Vấn & Hỗ Trợ</a>
+                <a href="#lien-he">Liên Hệ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- TRANG CHU (HERO) -->
+    <section id="trang-chu">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Nụ Cười Tỏa Sáng, Tương Lai Răng Đẹp</h1>
+                <p>Bệnh viện Nha khoa Quốc tế hàng đầu với công nghệ hiện đại bậc nhất, mang đến dịch vụ chăm sóc răng miệng toàn diện, đa dạng và an toàn tuyệt đối.</p>
+                <a href="#tu-van" class="btn">Đặt Lịch Hẹn Ngay</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAN PHAM & DICH VU -->
+    <section id="san-pham">
+        <div class="container">
+            <h2 class="section-title">Sản Phẩm & Dịch Vụ Nổi Bật</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Trồng Răng Implant</h3>
+                    <p>Giải pháp phục hình răng đã mất tối ưu, phục hồi khả năng ăn nhai 99% như răng thật.</p>
+                </div>
+                <div class="card">
+                    <h3>Niềng Răng Thẩm Mỹ</h3>
+                    <p>Đa dạng phương pháp: Niềng răng mắc cài, niềng răng trong suốt Invisalign thế hệ mới.</p>
+                </div>
+                <div class="card">
+                    <h3>Răng Sứ Thẩm Mỹ</h3>
+                    <p>Sản phẩm mặt dán sứ Veneer, răng sứ toàn sứ cao cấp nhập khẩu chính hãng bảo hành trọn đời.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5 WEB PHU (DANH SACH TRANG PHU) -->
+    <section id="cac-chuyen-khoa">
+        <div class="container">
+            <h2 class="section-title">Hệ Thống 5 Trang Chuyên Khoa Phụ</h2>
+            <div class="sub-pages-grid">
+                <div class="sub-page-card">
+                    <h4>1. Nha Khoa Trẻ Em</h4>
+                    <p>Chăm sóc răng sữa, ngừa sâu răng và theo dõi khung xương hàm cho bé.</p>
+                    <a href="#" style="color:#007bff; font-size:12px; font-weight:bold;">Xem trang phụ →</a>
+                </div>
+                <div class="sub-page-card">
+                    <h4>2. Phẫu Thuật Hàm Mặt</h4>
+                    <p>Điều trị cười hở lợi, phẫu thuật chỉnh hình xương hàm mặt hô, móm.</p>
+                    <a href="#" style="color:#007bff; font-size:12px; font-weight:bold;">Xem trang phụ →</a>
+                </div>
+                <div class="sub-page-card">
+                    <h4>3. Điều Trị Tổng Quát</h4>
+                    <p>Hàn răng, lấy cao răng, điều trị tủy và các bệnh lý răng miệng thường gặp.</p>
+                    <a href="#" style="color:#007bff; font-size:12px; font-weight:bold;">Xem trang phụ →</a>
+                </div>
+                <div class="sub-page-card">
+                    <h4>4. Công Nghệ & Thiết Bị</h4>
+                    <p>Hệ thống máy quét CT Cone Beam 3D, phòng vô trùng đạt chuẩn y tế.</p>
+                    <a href="#" style="color:#007bff; font-size:12px; font-weight:bold;">Xem trang phụ →</a>
+                </div>
+                <div class="sub-page-card">
+                    <h4>5. Góc Khách Hàng</h4>
+                    <p>Hình ảnh thực tế trước/sau điều trị và chia sẻ cảm nhận từ người bệnh.</p>
+                    <a href="#" style="color:#007bff; font-size:12px; font-weight:bold;">Xem trang phụ →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TU VAN & HO TRO -->
+    <section id="tu-van">
+        <div class="container">
+            <h2 class="section-title">Tư Vấn & Hỗ Trợ Trực Tuyến</h2>
+            <div class="consult-wrapper">
+                <div class="info-box">
+                    <h3>Tổng Đài Hỗ Trợ Dịch Vụ Nha Khoa 24/7 </h3>
+                    <p>Đội ngũ bác sĩ và tư vấn viên trực tuyến luôn sẵn sàng giải đáp mọi thắc mắc của bạn về tình trạng răng miệng.</p>
+                    <br>
+                    <ul>
